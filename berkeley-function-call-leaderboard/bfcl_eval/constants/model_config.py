@@ -189,13 +189,14 @@ api_inference_model_map = {
         is_fc_model=True,
         underscore_to_dot=True,
     ),
-    "gpt-4.1-2025-04-14-FC": ModelConfig(
-        model_name="gpt-4.1-2025-04-14-FC",
+    "gpt-4.1-FC": ModelConfig(
+        model_name="gpt-4.1-FC",
         display_name="GPT-4.1-2025-04-14 (FC)",
         url="https://openai.com/index/gpt-4-1/",
         org="OpenAI",
         license="Proprietary",
-        model_handler=OpenAIResponsesHandler,
+        #model_handler=OpenAIResponsesHandler,
+        model_handler=OpenAICompletionsHandler,
         input_price=2,
         output_price=8,
         is_fc_model=True,

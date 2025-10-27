@@ -4,6 +4,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import traceback
+import ipdb
 
 from bfcl_eval.constants.category_mapping import (
     MULTI_TURN_FUNC_DOC_FILE_MAPPING,
@@ -66,6 +67,7 @@ def get_args():
 
 def build_handler(model_name, temperature):
     config = MODEL_CONFIG_MAPPING[model_name]
+    #ipdb.set_trace()
     handler = config.model_handler(model_name, temperature)
     # Propagate config flags to the handler instance
     handler.is_fc_model = config.is_fc_model
@@ -179,9 +181,11 @@ def multi_threaded_inference(handler, test_case, include_input_log, exclude_stat
 
     while True:
         try:
+            #ipdb.set_trace()
             result, metadata = handler.inference(
                 deepcopy(test_case), include_input_log, exclude_state_log
             )
+            
             break  # Success, exit the loop
         except Exception as e:
             # TODO: It might be better to handle the exception in the handler itself rather than a universal catch block here, as each handler use different ways to call the endpoint.
@@ -249,7 +253,7 @@ def generate_results(args, model_name, test_cases_total):
             with tqdm(
                 total=len(test_cases_total), desc=f"Generating results for {model_name}"
             ) as pbar:
-
+                #ipdb.set_trace()
                 for test_case in test_cases_total:
                     future = executor.submit(
                         multi_threaded_inference,

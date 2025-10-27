@@ -1,6 +1,7 @@
 import json
 import os
 import time
+import ipdb
 from typing import Any
 
 from bfcl_eval.constants.type_mappings import GORILLA_TO_OPENAPI
@@ -22,8 +23,10 @@ from openai import OpenAI, RateLimitError
 class OpenAICompletionsHandler(BaseHandler):
     def __init__(self, model_name, temperature) -> None:
         super().__init__(model_name, temperature)
+        # print(model_name)
+        # print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
         self.model_style = ModelStyle.OpenAI_Completions
-        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"),base_url=os.getenv("OPENAI_API_BASE"))
 
     def decode_ast(self, result, language="Python"):
         if "FC" in self.model_name or self.is_fc_model:
@@ -63,6 +66,8 @@ class OpenAICompletionsHandler(BaseHandler):
             "temperature": self.temperature,
             "store": False,
         }
+        #ipdb.set_trace()
+        #print(kwargs)
 
         if len(tools) > 0:
             kwargs["tools"] = tools
@@ -86,6 +91,8 @@ class OpenAICompletionsHandler(BaseHandler):
 
     def _parse_query_response_FC(self, api_response: any) -> dict:
         try:
+            #ipdb.set_trace()
+            print(api_response)
             model_responses = [
                 {func_call.function.name: func_call.function.arguments}
                 for func_call in api_response.choices[0].message.tool_calls
@@ -99,6 +106,11 @@ class OpenAICompletionsHandler(BaseHandler):
 
         model_responses_message_for_chat_history = api_response.choices[0].message
 
+        # print(model_responses)
+        # print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+        # print(model_responses_message_for_chat_history)
+        # print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+        
         return {
             "model_responses": model_responses,
             "model_responses_message_for_chat_history": model_responses_message_for_chat_history,
